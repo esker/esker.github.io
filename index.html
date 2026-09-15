@@ -4,459 +4,447 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Isaac Gibbs — Personal Site</title>
-  <meta name="description" content="Engineer, game developer, and founder. Building games, helpful tools." />
+  <meta name="description" content="Engineering leader, game developer, and founder. Building games, sports-tech platforms, and helpful tools." />
   <meta property="og:title" content="Isaac Gibbs — Personal Site" />
-  <meta property="og:description" content="Engineer, game developer, and founder. Building games and helpful tools." />
+  <meta property="og:description" content="Engineering leader, game developer, and founder. Building games, sports-tech platforms, and helpful tools." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://avatars.githubusercontent.com/u/1?v=4" />
+  <meta name="theme-color" content="#fafaf9" />
   <link rel="icon" href="/favicon.svg">
-  <!-- Tailwind CSS via CDN for styling (warm tan book page theme) -->
+  <!-- Editorial serif headline font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,900;1,500&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS via CDN for styling (elegant "colored newspaper" theme) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    // Custom Tailwind configuration for New England fall theme with paper aesthetic
     tailwind.config = {
       theme: {
         extend: {
-          colors: {
-            // New England fall accent colors - muted oranges, reds, yellows
-            fall: {
-              50: '#fdf9f4',
-              100: '#f9f1e8',
-              200: '#f0ddc9',
-              300: '#e8c4a3',
-              400: '#d9a876',
-              500: '#c9915a',
-              600: '#b8754a',  // Muted burnt orange
-              700: '#9d5f3f',  // Deeper rust
-              800: '#823f2e',  // Deep red-brown
-              900: '#6b2d20',  // Very dark burgundy
-            },
-            // Paper/cream palette for New England aesthetic
-            paper: {
-              50: '#fdfaf7',
-              100: '#f9f3ed',
-              200: '#f0e6d9',
-              300: '#e8dcc9',
-              400: '#dfc9b0',
-            }
-          }
-        }
-      }
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+          },
+        },
+      },
     };
   </script>
   <style>
-    /* Smooth scrolling for better UX */
     html { scroll-behavior: smooth; }
-
-    /* New England fall paper aesthetic */
-    body {
-      background: linear-gradient(135deg, #f9f3ed 0%, #f0e6d9 100%);
-      background-attachment: fixed;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-
-    /* Subtle shadow for page depth */
-    .book-shadow {
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
-    }
-
-    /* Readable line-height for long-form content */
-    p { line-height: 1.8; }
+    body { background-color: #fafaf9; }
+    p, .prose-serif { line-height: 1.8; }
   </style>
 </head>
-<body class="bg-gradient-to-br from-paper-100 to-paper-200 text-gray-900 antialiased">
-  <!-- Navigation: Sticky header with minimal design -->
-  <header class="sticky top-0 z-40 backdrop-blur supports-[backdrop-filter]:bg-paper-100/85 bg-paper-100/90 border-b-2 border-fall-600/30">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 py-4 flex items-center justify-between">
-      <!-- Logo/Home link -->
-      <a href="#" class="font-bold text-lg tracking-tight text-fall-800">Isaac Gibbs</a>
-      <!-- Desktop Navigation -->
-      <nav class="hidden md:flex items-center gap-8 text-sm">
-        <a href="#about" class="text-gray-800 hover:text-fall-700 transition-colors font-medium">About</a>
-        <!-- Projects link removed -->
-        <a href="#contact" class="text-gray-800 hover:text-fall-700 transition-colors font-medium">Contact</a>
-      </nav>
-      <!-- Mobile Menu Button -->
-      <button id="menuBtn" class="md:hidden inline-flex items-center justify-center rounded-lg border-2 border-fall-400 px-3 py-2 text-sm hover:bg-fall-100 transition-colors text-fall-700">Menu</button>
+<body class="bg-stone-50 text-stone-800 antialiased">
+
+  <!-- Masthead -->
+  <header class="bg-stone-50">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
+      <div class="text-center pb-5 border-b-4 border-double border-stone-900">
+        <p class="text-[11px] tracking-[0.35em] uppercase text-red-800 mb-2">Engineering &amp; Games</p>
+        <a href="#" class="font-display block text-4xl sm:text-5xl font-black tracking-tight text-stone-900">Isaac Gibbs</a>
+        <p class="mt-2 text-xs sm:text-sm italic text-stone-500">Games, Platforms &amp; Product Leadership</p>
+      </div>
     </div>
-    <!-- Mobile Navigation -->
-    <div id="mobileNav" class="md:hidden hidden border-t-2 border-fall-600/20 bg-paper-100">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 py-4 flex flex-col gap-3 text-sm">
-        <a href="#about" class="text-gray-800 hover:text-fall-700 transition-colors font-medium">About</a>
-        <!-- Projects link removed -->
-        <a href="#contact" class="text-gray-800 hover:text-fall-700 transition-colors font-medium">Contact</a>
+    <!-- Sticky utility nav -->
+    <div class="sticky top-0 z-40 bg-stone-50/95 backdrop-blur border-b border-stone-300">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 py-3 flex items-center justify-between">
+        <span class="text-xs uppercase tracking-widest text-stone-400 hidden sm:block">Vol. 2026</span>
+        <nav class="hidden md:flex items-center gap-10 text-xs uppercase tracking-widest mx-auto">
+          <a href="#about" class="text-stone-700 hover:text-red-800 transition-colors">About</a>
+          <a href="#leadership-games" class="text-stone-700 hover:text-red-800 transition-colors">Games</a>
+          <a href="#contact" class="text-stone-700 hover:text-red-800 transition-colors">Contact</a>
+        </nav>
+        <button id="menuBtn" class="md:hidden inline-flex items-center justify-center border border-stone-400 px-3 py-1.5 text-xs uppercase tracking-wide hover:bg-stone-900 hover:text-white hover:border-stone-900 transition-colors text-stone-700">Menu</button>
+      </div>
+      <div id="mobileNav" class="md:hidden hidden border-t border-stone-300">
+        <div class="mx-auto max-w-5xl px-4 sm:px-6 py-4 flex flex-col gap-3 text-xs uppercase tracking-widest">
+          <a href="#about" class="text-stone-700 hover:text-red-800 transition-colors">About</a>
+          <a href="#leadership-games" class="text-stone-700 hover:text-red-800 transition-colors">Games</a>
+          <a href="#contact" class="text-stone-700 hover:text-red-800 transition-colors">Contact</a>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section: Introduction with profile picture -->
-  <section class="relative">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 py-16 md:py-24">
-      <div class="grid md:grid-cols-2 gap-12 items-center">
-        <!-- Left: Text content -->
-        <div>
-          <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight leading-tight text-fall-900">
-            Building thoughtful games and helpful tools
+  <!-- Hero / Front Page -->
+  <section class="border-b border-stone-300">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 py-12 md:py-16">
+      <div class="grid md:grid-cols-12 gap-10 items-start">
+        <div class="md:col-span-8">
+          <p class="text-xs uppercase tracking-[0.3em] text-red-800 mb-3">Feature</p>
+          <h1 class="font-display text-4xl sm:text-5xl font-bold leading-[1.15] text-stone-900">
+            Building thoughtful games, resilient platforms, and strong teams
           </h1>
-          <p class="mt-6 text-gray-700 text-lg leading-relaxed">
-            Engineering Manager at Penn Games Studios & Founder at <a href="https://www.cloudandcloverstudios.com" class="text-fall-700 font-semibold hover:text-fall-800 underline underline-offset-4 transition-colors">Cloud and Clover</a>. I ship games and game dev tools. I like clean systems, and strong teams.
+          <p class="mt-6 font-serif text-lg leading-relaxed text-stone-700 max-w-2xl">
+            Senior Frontend Engineering Manager at <strong class="text-stone-900">ProphetX</strong> &amp; Founder at <a href="https://www.cloudandcloverstudios.com" class="text-red-800 underline decoration-red-800/40 hover:decoration-red-800 underline-offset-4 font-semibold transition-colors">Cloud and Clover</a>. I ship games, sports-betting platforms, and game dev tools. I like clean systems, and strong teams.
           </p>
-          <div class="mt-8 flex gap-4">
-            <a href="#contact" class="inline-flex items-center rounded-lg border-2 border-fall-600 text-fall-800 px-6 py-3 text-sm font-semibold hover:bg-fall-100 transition-colors">Contact</a>
+          <div class="mt-8 flex items-center gap-6 flex-wrap">
+            <a href="#contact" class="inline-flex items-center border-2 border-stone-900 text-stone-900 px-6 py-3 text-xs font-semibold uppercase tracking-widest hover:bg-stone-900 hover:text-white transition-colors">Contact</a>
+            <span class="text-sm text-stone-500">Based in Massachusetts</span>
           </div>
-          <div class="mt-8 text-sm text-gray-700">
-            <p>Based in Massachusetts</p>
+        </div>
+
+        <!-- At a Glance sidebar -->
+        <div class="md:col-span-4">
+          <div class="border border-stone-300 bg-white p-5">
+            <p class="text-[11px] uppercase tracking-[0.25em] text-stone-500 mb-3 border-b border-stone-300 pb-2">At a Glance</p>
+            <dl class="space-y-3 text-sm">
+              <div class="flex justify-between gap-3"><dt class="text-stone-500">Currently</dt><dd class="font-semibold text-stone-900 text-right">ProphetX</dd></div>
+              <div class="flex justify-between gap-3"><dt class="text-stone-500">Experience</dt><dd class="font-semibold text-stone-900 text-right">10+ years</dd></div>
+              <div class="flex justify-between gap-3"><dt class="text-stone-500">Games Shipped</dt><dd class="font-semibold text-stone-900 text-right">20+</dd></div>
+              <div class="flex justify-between gap-3"><dt class="text-stone-500">Based In</dt><dd class="font-semibold text-stone-900 text-right">Massachusetts</dd></div>
+            </dl>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- About Section: Brief background and skills -->
-  <section id="about" class="border-t-2 border-fall-400/40 bg-gradient-to-b from-paper-100 to-paper-200">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 py-16">
-      <h2 class="text-3xl md:text-4xl font-bold text-fall-900">About</h2>
-      <p class="mt-6 text-gray-700 max-w-3xl text-lg leading-relaxed">
-        Engineering Manager and Software developer with <strong>10+ years of software development and 6+ years of leadership experience</strong> currently shipping casino, web, and indie titles across cross-discipline teams. I transform tech stacks, accelerate development cycles, and build high-performing teams where people can find Mastery, Autonomy and Purpose. Founder of <a href="https://www.cloudandcloverstudios.com" class="text-fall-700 font-semibold hover:text-fall-800 underline underline-offset-4 transition-colors">Cloud & Clover Studios LLC</a>, an indie studio creating games attempt to stretch reality and tools that keep you grounded.
+  <!-- About Section -->
+  <section id="about" class="border-b border-stone-300">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 py-14">
+      <p class="text-xs uppercase tracking-[0.3em] text-red-800 mb-2">Profile</p>
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-stone-900 inline-block border-b-2 border-stone-900 pb-2">About</h2>
+      <p class="mt-6 font-serif text-lg leading-relaxed text-stone-700 max-w-3xl">
+        Engineering leader with <strong class="text-stone-900">10+ years of software development and 6+ years of leadership experience</strong>, currently leading frontend engineering at <strong class="text-stone-900">ProphetX</strong>, a sports-betting and prediction-markets platform, after years shipping casino, web, and indie titles across cross-discipline teams. I transform tech stacks, accelerate development cycles, and build high-performing teams where people can find Mastery, Autonomy and Purpose. Founder of <a href="https://www.cloudandcloverstudios.com" class="text-red-800 underline decoration-red-800/40 hover:decoration-red-800 underline-offset-4 font-semibold transition-colors">Cloud &amp; Clover Studios LLC</a>, an indie studio creating games that stretch reality and tools that keep you grounded.
       </p>
 
-      <!-- Key Achievements Callout -->
-      <div class="mt-8 bg-gradient-to-r from-fall-600 to-fall-700 rounded-xl p-6 text-white">
-        <h3 class="text-xl font-bold mb-4">Key Achievements</h3>
-        <ul class="space-y-3 text-sm leading-relaxed">
-          <li>✅ <strong>$10M contract win:</strong> Solely developed the product that helped Myers Information Systems secure a $10 million PBS contract</li>
-          <li>✅ <strong>$70–75K saved per game:</strong> Planned, pitched, and released reusable blackjack, mines, and slot frameworks reducing development time by 20%+</li>
-          <li>✅ <strong>20+ game releases:</strong> Lead Client Engineering on over 20 Hollywood Casino titles shipped</li>
-          <li>✅ <strong>3 promotions enabled:</strong> Designed and implemented a growth framework that promoted three engineers</li>
-          <li>✅ <strong>Tech stack transformation:</strong> Led studio migration from Phaser.js to Cocos Creator</li>
-        </ul>
+      <!-- ProphetX Highlights -->
+      <div class="mt-10 border border-stone-300 bg-white">
+        <div class="border-b-2 border-stone-900 px-6 py-3 flex items-center justify-between gap-4">
+          <h3 class="font-display text-lg font-bold text-stone-900">ProphetX — 2026 Highlights</h3>
+          <span class="text-[11px] uppercase tracking-widest text-red-800 whitespace-nowrap">Current Role</span>
+        </div>
+        <div class="px-6 py-5">
+          <p class="text-xs uppercase tracking-wide text-stone-500 mb-4">Senior Frontend Engineering Manager · Feb 2026 – Present</p>
+          <ul class="divide-y divide-stone-200 text-sm text-stone-700">
+            <li class="py-3 flex gap-3"><span class="text-red-800 font-bold">—</span><span><strong class="text-stone-900">React Web Rearchitecture:</strong> Leading the frontend's migration to a modern React architecture</span></li>
+            <li class="py-3 flex gap-3"><span class="text-red-800 font-bold">—</span><span><strong class="text-stone-900">B2B Team Creation:</strong> Built and staffed a new B2B engineering team from scratch</span></li>
+            <li class="py-3 flex gap-3"><span class="text-red-800 font-bold">—</span><span><strong class="text-stone-900">Jira &amp; Reporting:</strong> Migrated the product org from Confluence to Jira; serve as company Jira admin, building dashboards and reports for the CPO and CTO</span></li>
+            <li class="py-3 flex gap-3"><span class="text-red-800 font-bold">—</span><span><strong class="text-stone-900">Git Flow Migration:</strong> Moved engineering from trunk-based development to Git Flow</span></li>
+            <li class="py-3 flex gap-3"><span class="text-red-800 font-bold">—</span><span><strong class="text-stone-900">CFTC Release Roadmap:</strong> Own the roadmap and cross-team plan to test and migrate for CFTC compliance</span></li>
+            <li class="py-3 flex gap-3"><span class="text-red-800 font-bold">—</span><span><strong class="text-stone-900">Payment Provider Transition:</strong> Led the transition off legacy payment providers</span></li>
+            <li class="py-3 flex gap-3"><span class="text-red-800 font-bold">—</span><span><strong class="text-stone-900">New MarTech Team:</strong> Created and staffed a new Marketing Technology team</span></li>
+            <li class="py-3 flex gap-3"><span class="text-red-800 font-bold">—</span><span><strong class="text-stone-900">DevOps Pipelines:</strong> Manage CI/CD pipelines and drive out inefficiencies</span></li>
+            <li class="py-3 flex gap-3"><span class="text-red-800 font-bold">—</span><span><strong class="text-stone-900">Coaching:</strong> Regularly coach product and engineering managers on strong production practices</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Key Achievements -->
+      <div class="mt-6 border border-stone-300 bg-white">
+        <div class="border-b-2 border-stone-900 px-6 py-3 flex items-center justify-between gap-4">
+          <h3 class="font-display text-lg font-bold text-stone-900">Career Highlights</h3>
+          <span class="text-[11px] uppercase tracking-widest text-stone-400 whitespace-nowrap">Since 2017</span>
+        </div>
+        <div class="px-6 py-5">
+          <ul class="divide-y divide-stone-200 text-sm text-stone-700">
+            <li class="py-3 flex gap-3"><span class="text-red-800 font-bold">—</span><span><strong class="text-stone-900">$10M contract win:</strong> Solely developed the product that helped Myers Information Systems secure a $10 million PBS contract</span></li>
+            <li class="py-3 flex gap-3"><span class="text-red-800 font-bold">—</span><span><strong class="text-stone-900">$70–75K saved per game:</strong> Planned, pitched, and released reusable blackjack, mines, and slot frameworks reducing development time by 20%+</span></li>
+            <li class="py-3 flex gap-3"><span class="text-red-800 font-bold">—</span><span><strong class="text-stone-900">20+ game releases:</strong> Lead Client Engineering on over 20 Hollywood Casino titles shipped</span></li>
+            <li class="py-3 flex gap-3"><span class="text-red-800 font-bold">—</span><span><strong class="text-stone-900">3 promotions enabled:</strong> Designed and implemented a growth framework that promoted three engineers</span></li>
+            <li class="py-3 flex gap-3"><span class="text-red-800 font-bold">—</span><span><strong class="text-stone-900">Tech stack transformation:</strong> Led studio migration from Phaser.js to Cocos Creator</span></li>
+          </ul>
+        </div>
       </div>
 
       <!-- Recruiter-focused highlights -->
-      <div class="mt-8 grid sm:grid-cols-2 gap-6 text-sm text-gray-800">
-        <div class="rounded-xl border-2 border-fall-300 p-5 bg-white/50">
-          <h4 class="font-semibold text-fall-800 text-base mb-3">Leadership & Team Building</h4>
-          <ul class="mt-3 list-disc ml-5 space-y-2">
-            <li>Lead & mentor <strong>10 engineers</strong> across two remote teams at Penn Entertainment</li>
-            <li>Built a <strong>career growth framework</strong> that supported 3 promotions</li>
-            <li><strong>Previously Certified Scrum Master</strong> coach producers and engineers on Agile, outcome driven planning, and continuous improvement</li>
-            <li>Known for treating employees as <strong>people, not assets</strong> fostering collaborative, progressive cultures</li>
-            <li>Run strategic planning, resource allocation, and cross-functional collaboration across multi-game portfolios</li>
+      <div class="mt-8 grid sm:grid-cols-2 gap-6 text-sm text-stone-700">
+        <div class="border border-stone-300 bg-white p-5">
+          <h4 class="font-display font-bold text-stone-900 text-base mb-3 pb-2 border-b border-stone-200">Leadership &amp; Team Building</h4>
+          <ul class="mt-3 space-y-2">
+            <li class="flex gap-2"><span class="text-red-800">▪</span><span>Lead frontend engineering at <strong class="text-stone-900">ProphetX</strong>, including a newly-formed B2B team</span></li>
+            <li class="flex gap-2"><span class="text-red-800">▪</span><span>Previously lead &amp; mentored <strong class="text-stone-900">10 engineers</strong> across two remote teams at Penn Entertainment</span></li>
+            <li class="flex gap-2"><span class="text-red-800">▪</span><span>Built a <strong class="text-stone-900">career growth framework</strong> that supported 3 promotions</span></li>
+            <li class="flex gap-2"><span class="text-red-800">▪</span><span><strong class="text-stone-900">Previously Certified Scrum Master</strong> coach producers and engineers on Agile, outcome driven planning, and continuous improvement</span></li>
+            <li class="flex gap-2"><span class="text-red-800">▪</span><span>Known for treating employees as <strong class="text-stone-900">people, not assets</strong> fostering collaborative, progressive cultures</span></li>
           </ul>
         </div>
 
-        <div class="rounded-xl border-2 border-fall-300 p-5 bg-white/50">
-          <h4 class="font-semibold text-fall-800 text-base mb-3">Product & Business Impact</h4>
-          <ul class="mt-3 list-disc ml-5 space-y-2">
-            <li><strong>Founder, Cloud & Clover Studios</strong>—indie studio shipping games and developer tools</li>
-            <li>Shipped <strong>20+ Hollywood Casino</strong> and Barstool titles as Engineering Manager</li>
-            <li>Delivered <strong>reusable frameworks</strong> (blackjack, mines, slots) saving ~$70–75K per game</li>
-            <li>Reduced project timelines by <strong>2 weeks per game</strong> through cross-functional UI/UX collaboration</li>
-            <li>Use <strong>Datadog, Mixpanel, Looker</strong> for data-driven roadmaps and revenue forecasting</li>
+        <div class="border border-stone-300 bg-white p-5">
+          <h4 class="font-display font-bold text-stone-900 text-base mb-3 pb-2 border-b border-stone-200">Product &amp; Business Impact</h4>
+          <ul class="mt-3 space-y-2">
+            <li class="flex gap-2"><span class="text-red-800">▪</span><span><strong class="text-stone-900">Founder, Cloud &amp; Clover Studios</strong>—indie studio shipping games and developer tools</span></li>
+            <li class="flex gap-2"><span class="text-red-800">▪</span><span>Own the <strong class="text-stone-900">CFTC release roadmap</strong> for ProphetX's regulated product</span></li>
+            <li class="flex gap-2"><span class="text-red-800">▪</span><span>Shipped <strong class="text-stone-900">20+ Hollywood Casino</strong> and Barstool titles as Engineering Manager</span></li>
+            <li class="flex gap-2"><span class="text-red-800">▪</span><span>Delivered <strong class="text-stone-900">reusable frameworks</strong> (blackjack, mines, slots) saving ~$70–75K per game</span></li>
+            <li class="flex gap-2"><span class="text-red-800">▪</span><span>Use <strong class="text-stone-900">Datadog, Mixpanel, Looker</strong> for data-driven roadmaps and revenue forecasting</span></li>
           </ul>
         </div>
 
-        <div class="rounded-xl border-2 border-fall-300 p-5 bg-white/50">
-          <h4 class="font-semibold text-fall-800 text-base mb-3">Technical Systems & Architecture</h4>
-          <ul class="mt-3 list-disc ml-5 space-y-2">
-            <li><strong>Game engines:</strong> Cocos Creator, Unreal Engine 5, Unity led studio-wide engine migrations</li>
-            <li><strong>Backend:</strong> Golang services with goroutine-based architecture, AWS (Lambda, DynamoDB, Docker, Kubernetes)</li>
-            <li><strong>Data optimization:</strong> Migrated MongoDB → Redis for in-game storage, reducing runtime delays</li>
-            <li><strong>Full-stack:</strong> Spring Boot, Hibernate, Node.js, React, Ruby on Rails, .NET Framework</li>
-            <li><strong>CI/CD & DevOps:</strong> Jenkins, Ansible, Git/CodeCommit—built pipelines and automated deployments</li>
-            <li><strong>Tooling:</strong> Built internal Python scripts for asset processing, build validation, and automation</li>
+        <div class="border border-stone-300 bg-white p-5">
+          <h4 class="font-display font-bold text-stone-900 text-base mb-3 pb-2 border-b border-stone-200">Technical Systems &amp; Architecture</h4>
+          <ul class="mt-3 space-y-2">
+            <li class="flex gap-2"><span class="text-red-800">▪</span><span><strong class="text-stone-900">Frontend:</strong> Leading a React web rearchitecture at ProphetX; Vue.js, React Native</span></li>
+            <li class="flex gap-2"><span class="text-red-800">▪</span><span><strong class="text-stone-900">Game engines:</strong> Cocos Creator, Unreal Engine 5, Unity led studio-wide engine migrations</span></li>
+            <li class="flex gap-2"><span class="text-red-800">▪</span><span><strong class="text-stone-900">Backend:</strong> Golang services with goroutine-based architecture, AWS (Lambda, DynamoDB, Docker, Kubernetes)</span></li>
+            <li class="flex gap-2"><span class="text-red-800">▪</span><span><strong class="text-stone-900">Full-stack:</strong> Spring Boot, Hibernate, Node.js, React, Ruby on Rails, .NET Framework</span></li>
+            <li class="flex gap-2"><span class="text-red-800">▪</span><span><strong class="text-stone-900">CI/CD &amp; DevOps:</strong> Jenkins, Ansible, Git/Git Flow—own release pipelines and automated deployments</span></li>
           </ul>
         </div>
 
-        <div class="rounded-xl border-2 border-fall-300 p-5 bg-white/50">
-          <h4 class="font-semibold text-fall-800 text-base mb-3">What I Bring to Your Team</h4>
-          <ul class="mt-3 list-disc ml-5 space-y-2">
-            <li><strong>Revenue-focused leadership:</strong> Tie technical decisions to KPIs, player retention, and bottom-line impact</li>
-            <li><strong>Cycle time reduction:</strong> Ship faster without sacrificing quality proven track record of 20%+ efficiency gains</li>
-            <li><strong>Cross-functional alignment:</strong> Bridge art, design, engineering, and business stakeholders seamlessly</li>
-            <li><strong>Hands-on when needed:</strong> Can pair on design, code reviews, or prototyping not just a "manager in a meeting"</li>
-            <li><strong>People-first culture:</strong> Build teams where talent grows, morale stays high, and retention is strong</li>
-            <li><strong>Agile transformation:</strong> Introduced Kanban/Scrum workflows still in use years later at multiple companies</li>
+        <div class="border border-stone-300 bg-white p-5">
+          <h4 class="font-display font-bold text-stone-900 text-base mb-3 pb-2 border-b border-stone-200">What I Bring to Your Team</h4>
+          <ul class="mt-3 space-y-2">
+            <li class="flex gap-2"><span class="text-red-800">▪</span><span><strong class="text-stone-900">Revenue-focused leadership:</strong> Tie technical decisions to KPIs, player retention, and bottom-line impact</span></li>
+            <li class="flex gap-2"><span class="text-red-800">▪</span><span><strong class="text-stone-900">Cycle time reduction:</strong> Ship faster without sacrificing quality proven track record of 20%+ efficiency gains</span></li>
+            <li class="flex gap-2"><span class="text-red-800">▪</span><span><strong class="text-stone-900">Cross-functional alignment:</strong> Bridge art, design, engineering, and business stakeholders seamlessly</span></li>
+            <li class="flex gap-2"><span class="text-red-800">▪</span><span><strong class="text-stone-900">Hands-on when needed:</strong> Can pair on design, code reviews, or prototyping not just a "manager in a meeting"</span></li>
+            <li class="flex gap-2"><span class="text-red-800">▪</span><span><strong class="text-stone-900">People-first culture:</strong> Build teams where talent grows, morale stays high, and retention is strong</span></li>
           </ul>
         </div>
       </div>
 
       <!-- Experience Snapshot -->
-      <div class="mt-8 bg-white/60 rounded-xl border-2 border-fall-300 p-6">
-        <h3 class="font-bold text-fall-900 text-lg mb-4">📋 Experience Snapshot</h3>
-        <div class="space-y-4 text-sm text-gray-800">
-          <div>
-            <p class="font-semibold text-fall-800">Engineering Manager — Penn Entertainment (Mar 2021 – Present)</p>
-            <p class="mt-1">Lead 10 engineers across Hollywood Casino & Barstool titles. Manage strategic planning, Agile coaching, tech stack migrations (Phaser.js → Cocos Creator), and theScoreBet wallet integration. Shipped 20+ games and reusable frameworks saving $70–75K per title.</p>
+      <div class="mt-8 border border-stone-300 bg-white p-6">
+        <h3 class="font-display font-bold text-stone-900 text-lg mb-5 pb-3 border-b-2 border-stone-900">Experience</h3>
+        <div class="space-y-5 text-sm">
+          <div class="border-l-2 border-red-800 pl-4">
+            <p class="font-semibold text-stone-900">Senior Frontend Engineering Manager — ProphetX <span class="text-stone-500 font-normal">(Feb 2026 – Present)</span></p>
+            <p class="mt-1 font-serif text-stone-700">Leading the React web rearchitecture and a newly-formed B2B engineering team. Migrated the product org from Confluence to Jira as company Jira admin, own the CFTC release roadmap, moved engineering to Git Flow, led the transition off legacy payment providers, and built out a new MarTech team.</p>
           </div>
-          <div>
-            <p class="font-semibold text-fall-800">Game Engineer — Hitpoint Studios (Jun 2019 – Mar 2021)</p>
-            <p class="mt-1">Built multiplayer bots and matchmaking in Golang. Migrated services to goroutine architecture, designed AWS infrastructure (Docker, Kubernetes), and optimized data storage (MongoDB → Redis). Automated workflows with Python tooling.</p>
+          <div class="border-l-2 border-stone-300 pl-4">
+            <p class="font-semibold text-stone-900">Engineering Manager — Penn Entertainment <span class="text-stone-500 font-normal">(Mar 2021 – Feb 2026)</span></p>
+            <p class="mt-1 font-serif text-stone-700">Lead 10 engineers across Hollywood Casino & Barstool titles. Managed strategic planning, Agile coaching, tech stack migrations (Phaser.js → Cocos Creator), and theScoreBet wallet integration. Shipped 20+ games and reusable frameworks saving $70–75K per title.</p>
           </div>
-          <div>
-            <p class="font-semibold text-fall-800">Software Engineer / Scrum Master — Myers Information Systems (May 2017 – Jun 2019)</p>
-            <p class="mt-1">Scrum Master for PBS siX Interconnect. Built full-stack apps (Spring Boot, React, Lambda) used by all PBS stations. Work contributed to Myers winning a <strong>$10M PBS contract</strong>. Migrated SVN → Git, enabling remote collaboration.</p>
+          <div class="border-l-2 border-stone-300 pl-4">
+            <p class="font-semibold text-stone-900">Game Engineer — Hitpoint Studios <span class="text-stone-500 font-normal">(Jun 2019 – Mar 2021)</span></p>
+            <p class="mt-1 font-serif text-stone-700">Built multiplayer bots and matchmaking in Golang. Migrated services to goroutine architecture, designed AWS infrastructure (Docker, Kubernetes), and optimized data storage (MongoDB → Redis). Automated workflows with Python tooling.</p>
           </div>
-          <div>
-            <p class="font-semibold text-fall-800">Earlier Roles</p>
-            <p class="mt-1"><strong>Lead Developer</strong> at OnlineFabricStore.net (introduced Kanban workflow still in use today) • <strong>Platform/Release Engineer</strong> at OneView Commerce (CI/CD with Jenkins/Ansible) • <strong>Scrum Master</strong> at Pegasystems (Insurance vertical frameworks) • <strong>EDI Engineer</strong> at Wayfair</p>
+          <div class="border-l-2 border-stone-300 pl-4">
+            <p class="font-semibold text-stone-900">Software Engineer / Scrum Master — Myers Information Systems <span class="text-stone-500 font-normal">(May 2017 – Jun 2019)</span></p>
+            <p class="mt-1 font-serif text-stone-700">Scrum Master for PBS siX Interconnect. Built full-stack apps (Spring Boot, React, Lambda) used by all PBS stations. Work contributed to Myers winning a <strong class="text-stone-900">$10M PBS contract</strong>. Migrated SVN → Git, enabling remote collaboration.</p>
+          </div>
+          <div class="border-l-2 border-stone-300 pl-4">
+            <p class="font-semibold text-stone-900">Earlier Roles</p>
+            <p class="mt-1 font-serif text-stone-700"><strong class="text-stone-900">Lead Developer</strong> at OnlineFabricStore.net (introduced Kanban workflow still in use today) • <strong class="text-stone-900">Platform/Release Engineer</strong> at OneView Commerce (CI/CD with Jenkins/Ansible) • <strong class="text-stone-900">Scrum Master</strong> at Pegasystems (Insurance vertical frameworks) • <strong class="text-stone-900">EDI Engineer</strong> at Wayfair</p>
           </div>
         </div>
       </div>
 
-      <div class="mt-8 text-sm text-gray-700">
-        <p class="font-medium">💻 <strong>Select Technologies:</strong> C++, C#, TypeScript/JavaScript, Golang, Python, Java, Ruby on Rails, .NET | AWS (Lambda, DynamoDB, EC2, CodeCommit), Docker, Kubernetes | Cocos Creator, Unreal Engine 5, Unity, Phaser.js | Datadog, Mixpanel, Looker, Redis, MongoDB | Spring Boot, Node.js, React, Angular</p>
-      </div>
-
-      <div class="mt-6 text-sm text-gray-700">
-        <p class="font-medium">🎓 <strong>Education:</strong> B.S. Computer Science, University of Massachusetts Amherst (2006–2010)</p>
+      <div class="mt-8 grid sm:grid-cols-2 gap-6">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.25em] text-stone-500 mb-1">Select Technologies</p>
+          <p class="text-sm text-stone-700">C++, C#, TypeScript/JavaScript, Golang, Python, Java, Ruby on Rails, .NET | AWS (Lambda, DynamoDB, EC2, CodeCommit), Docker, Kubernetes | React, Vue.js, React Native | Cocos Creator, Unreal Engine 5, Unity, Phaser.js | Datadog, Mixpanel, Looker, Redis, MongoDB | Spring Boot, Node.js, Angular</p>
+        </div>
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.25em] text-stone-500 mb-1">Education</p>
+          <p class="text-sm text-stone-700">B.S. Computer Science, University of Massachusetts Amherst (2006–2010)</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Games Released Under My Leadership Section: Responsive image gallery -->
-  <section id="leadership-games" class="border-t-2 border-fall-400/40 bg-gradient-to-b from-paper-100 to-paper-200">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 py-16">
-      <h2 class="text-3xl md:text-4xl font-bold text-fall-900 mb-12">Games Released Under My Leadership</h2>
-      Most titles can be found on <a href="https://www.pennplaycasino.com" class="text-fall-700 font-semibold hover:text-fall-800 underline underline-offset-4 transition-colors">Penn Play Casino</a>.
-      <!-- Responsive image grid: 1 col on mobile, 2 cols on tablet, 3+ cols on desktop -->
+  <!-- Games Released Under My Leadership Section -->
+  <section id="leadership-games" class="border-b border-stone-300">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 py-14">
+      <p class="text-xs uppercase tracking-[0.3em] text-red-800 mb-2">Portfolio</p>
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-stone-900 inline-block border-b-2 border-stone-900 pb-2 mb-8">Games Released Under My Leadership</h2>
+      <p class="mb-8 font-serif text-stone-700">Most titles can be found on <a href="https://www.pennplaycasino.com" class="text-red-800 underline decoration-red-800/40 hover:decoration-red-800 underline-offset-4 font-semibold transition-colors">Penn Play Casino</a>.</p>
+      <!-- Responsive image grid -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
 
-        <!-- Image Gallery Item 1 -->
-        <article class="rounded-lg overflow-hidden border-2 border-fall-300 hover:border-fall-700 hover:shadow-lg transition-all bg-white/50">
-          <div class="aspect-[4/3] bg-gradient-to-br from-paper-200 to-paper-300 overflow-hidden">
-            <img src="images/pgs-010-006.png" alt="Game screenshot" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        <article class="border border-stone-300 bg-white hover:border-stone-900 transition-colors">
+          <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
+            <img src="images/pgs-010-006.png" alt="Game screenshot" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
           </div>
         </article>
 
-        <!-- Image Gallery Item 2 -->
-        <article class="rounded-lg overflow-hidden border-2 border-fall-300 hover:border-fall-700 hover:shadow-lg transition-all bg-white/50">
-          <div class="aspect-[4/3] bg-gradient-to-br from-paper-200 to-paper-300 overflow-hidden">
-            <img src="images/pgs-010-008.png" alt="Game screenshot" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        <article class="border border-stone-300 bg-white hover:border-stone-900 transition-colors">
+          <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
+            <img src="images/pgs-010-008.png" alt="Game screenshot" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
           </div>
         </article>
 
-        <!-- Image Gallery Item 3 -->
-        <article class="rounded-lg overflow-hidden border-2 border-fall-300 hover:border-fall-700 hover:shadow-lg transition-all bg-white/50">
-          <div class="aspect-[4/3] bg-gradient-to-br from-paper-200 to-paper-300 overflow-hidden">
-            <img src="images/pgs-010-012.png" alt="Game screenshot" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        <article class="border border-stone-300 bg-white hover:border-stone-900 transition-colors">
+          <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
+            <img src="images/pgs-010-012.png" alt="Game screenshot" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
           </div>
         </article>
 
-        <!-- Image Gallery Item 4 -->
-        <article class="rounded-lg overflow-hidden border-2 border-fall-300 hover:border-fall-700 hover:shadow-lg transition-all bg-white/50">
-          <div class="aspect-[4/3] bg-gradient-to-br from-paper-200 to-paper-300 overflow-hidden">
-            <img src="images/pgs-010-018.png" alt="Game screenshot" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        <article class="border border-stone-300 bg-white hover:border-stone-900 transition-colors">
+          <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
+            <img src="images/pgs-010-018.png" alt="Game screenshot" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
           </div>
         </article>
 
-        <!-- Image Gallery Item 5 -->
-        <article class="rounded-lg overflow-hidden border-2 border-fall-300 hover:border-fall-700 hover:shadow-lg transition-all bg-white/50">
-          <div class="aspect-[4/3] bg-gradient-to-br from-paper-200 to-paper-300 overflow-hidden">
-            <img src="images/pgs-010-020.png" alt="Game screenshot" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        <article class="border border-stone-300 bg-white hover:border-stone-900 transition-colors">
+          <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
+            <img src="images/pgs-010-020.png" alt="Game screenshot" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
           </div>
         </article>
 
-        <!-- Image Gallery Item 6 -->
-        <article class="rounded-lg overflow-hidden border-2 border-fall-300 hover:border-fall-700 hover:shadow-lg transition-all bg-white/50">
-          <div class="aspect-[4/3] bg-gradient-to-br from-paper-200 to-paper-300 overflow-hidden">
-            <img src="images/pgs-010-025.png" alt="Game screenshot" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        <article class="border border-stone-300 bg-white hover:border-stone-900 transition-colors">
+          <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
+            <img src="images/pgs-010-025.png" alt="Game screenshot" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
           </div>
         </article>
 
-        <!-- Image Gallery Item 7 -->
-        <article class="rounded-lg overflow-hidden border-2 border-fall-300 hover:border-fall-700 hover:shadow-lg transition-all bg-white/50">
-          <div class="aspect-[4/3] bg-gradient-to-br from-paper-200 to-paper-300 overflow-hidden">
-            <img src="images/pgs-010-029.png" alt="Game screenshot" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        <article class="border border-stone-300 bg-white hover:border-stone-900 transition-colors">
+          <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
+            <img src="images/pgs-010-029.png" alt="Game screenshot" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
           </div>
         </article>
 
-        <!-- Image Gallery Item 8 -->
-        <article class="rounded-lg overflow-hidden border-2 border-fall-300 hover:border-fall-700 hover:shadow-lg transition-all bg-white/50">
-          <div class="aspect-[4/3] bg-gradient-to-br from-paper-200 to-paper-300 overflow-hidden">
-            <img src="images/pgs-010-033.png" alt="Game screenshot" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        <article class="border border-stone-300 bg-white hover:border-stone-900 transition-colors">
+          <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
+            <img src="images/pgs-010-033.png" alt="Game screenshot" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
           </div>
         </article>
 
-        <!-- Image Gallery Item 9 -->
-        <article class="rounded-lg overflow-hidden border-2 border-fall-300 hover:border-fall-700 hover:shadow-lg transition-all bg-white/50">
-          <div class="aspect-[4/3] bg-gradient-to-br from-paper-200 to-paper-300 overflow-hidden">
-            <img src="images/pgs-010-034.png" alt="Game screenshot" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        <article class="border border-stone-300 bg-white hover:border-stone-900 transition-colors">
+          <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
+            <img src="images/pgs-010-034.png" alt="Game screenshot" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
           </div>
         </article>
 
-        <!-- Image Gallery Item 10 -->
-        <article class="rounded-lg overflow-hidden border-2 border-fall-300 hover:border-fall-700 hover:shadow-lg transition-all bg-white/50">
-          <div class="aspect-[4/3] bg-gradient-to-br from-paper-200 to-paper-300 overflow-hidden">
-            <img src="images/pgs-010-035.png" alt="Game screenshot" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        <article class="border border-stone-300 bg-white hover:border-stone-900 transition-colors">
+          <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
+            <img src="images/pgs-010-035.png" alt="Game screenshot" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
           </div>
         </article>
 
-        <!-- Image Gallery Item 11 -->
-        <article class="rounded-lg overflow-hidden border-2 border-fall-300 hover:border-fall-700 hover:shadow-lg transition-all bg-white/50">
-          <div class="aspect-[4/3] bg-gradient-to-br from-paper-200 to-paper-300 overflow-hidden">
-            <img src="images/pgs-010-036.png" alt="Game screenshot" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        <article class="border border-stone-300 bg-white hover:border-stone-900 transition-colors">
+          <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
+            <img src="images/pgs-010-036.png" alt="Game screenshot" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
           </div>
         </article>
 
-        <!-- Image Gallery Item 12 -->
-        <article class="rounded-lg overflow-hidden border-2 border-fall-300 hover:border-fall-700 hover:shadow-lg transition-all bg-white/50">
-          <div class="aspect-[4/3] bg-gradient-to-br from-paper-200 to-paper-300 overflow-hidden">
-            <img src="images/pgs-010-037.png" alt="Game screenshot" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        <article class="border border-stone-300 bg-white hover:border-stone-900 transition-colors">
+          <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
+            <img src="images/pgs-010-037.png" alt="Game screenshot" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
           </div>
         </article>
 
-        <!-- Image Gallery Item 13 -->
-        <article class="rounded-lg overflow-hidden border-2 border-fall-300 hover:border-fall-700 hover:shadow-lg transition-all bg-white/50">
-          <div class="aspect-[4/3] bg-gradient-to-br from-paper-200 to-paper-300 overflow-hidden">
-            <img src="images/pgs-010-039.png" alt="Game screenshot" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        <article class="border border-stone-300 bg-white hover:border-stone-900 transition-colors">
+          <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
+            <img src="images/pgs-010-039.png" alt="Game screenshot" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
           </div>
         </article>
 
-        <!-- Image Gallery Item 14 -->
-        <article class="rounded-lg overflow-hidden border-2 border-fall-300 hover:border-fall-700 hover:shadow-lg transition-all bg-white/50">
-          <div class="aspect-[4/3] bg-gradient-to-br from-paper-200 to-paper-300 overflow-hidden">
-            <img src="images/pgs-010-041.png" alt="Game screenshot" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        <article class="border border-stone-300 bg-white hover:border-stone-900 transition-colors">
+          <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
+            <img src="images/pgs-010-041.png" alt="Game screenshot" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
           </div>
         </article>
 
-        <!-- Image Gallery Item 15 -->
-        <article class="rounded-lg overflow-hidden border-2 border-fall-300 hover:border-fall-700 hover:shadow-lg transition-all bg-white/50">
-          <div class="aspect-[4/3] bg-gradient-to-br from-paper-200 to-paper-300 overflow-hidden">
-            <img src="images/pgs-020-000.png" alt="Game screenshot" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        <article class="border border-stone-300 bg-white hover:border-stone-900 transition-colors">
+          <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
+            <img src="images/pgs-020-000.png" alt="Game screenshot" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
           </div>
         </article>
 
-        <!-- Image Gallery Item 16 -->
-        <article class="rounded-lg overflow-hidden border-2 border-fall-300 hover:border-fall-700 hover:shadow-lg transition-all bg-white/50">
-          <div class="aspect-[4/3] bg-gradient-to-br from-paper-200 to-paper-300 overflow-hidden">
-            <img src="images/pgs-200-001.png" alt="Game screenshot" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        <article class="border border-stone-300 bg-white hover:border-stone-900 transition-colors">
+          <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
+            <img src="images/pgs-200-001.png" alt="Game screenshot" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
           </div>
         </article>
 
-        <!-- Image Gallery Item 17 -->
-        <article class="rounded-lg overflow-hidden border-2 border-fall-300 hover:border-fall-700 hover:shadow-lg transition-all bg-white/50">
-          <div class="aspect-[4/3] bg-gradient-to-br from-paper-200 to-paper-300 overflow-hidden">
-            <img src="images/pgs-200-002.png" alt="Game screenshot" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        <article class="border border-stone-300 bg-white hover:border-stone-900 transition-colors">
+          <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
+            <img src="images/pgs-200-002.png" alt="Game screenshot" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
           </div>
         </article>
 
-        <!-- Image Gallery Item 18 -->
-        <article class="rounded-lg overflow-hidden border-2 border-fall-300 hover:border-fall-700 hover:shadow-lg transition-all bg-white/50">
-          <div class="aspect-[4/3] bg-gradient-to-br from-paper-200 to-paper-300 overflow-hidden">
-            <img src="images/pgs-210-001.png" alt="Game screenshot" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        <article class="border border-stone-300 bg-white hover:border-stone-900 transition-colors">
+          <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
+            <img src="images/pgs-210-001.png" alt="Game screenshot" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
           </div>
         </article>
 
-        <!-- Image Gallery Item 19 -->
-        <article class="rounded-lg overflow-hidden border-2 border-fall-300 hover:border-fall-700 hover:shadow-lg transition-all bg-white/50">
-          <div class="aspect-[4/3] bg-gradient-to-br from-paper-200 to-paper-300 overflow-hidden">
-            <img src="images/pgs-210-002.png" alt="Game screenshot" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        <article class="border border-stone-300 bg-white hover:border-stone-900 transition-colors">
+          <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
+            <img src="images/pgs-210-002.png" alt="Game screenshot" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
           </div>
         </article>
 
-        <!-- Image Gallery Item 20 -->
-        <article class="rounded-lg overflow-hidden border-2 border-fall-300 hover:border-fall-700 hover:shadow-lg transition-all bg-white/50">
-          <div class="aspect-[4/3] bg-gradient-to-br from-paper-200 to-paper-300 overflow-hidden">
-            <img src="images/pgs-210-004.png" alt="Game screenshot" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        <article class="border border-stone-300 bg-white hover:border-stone-900 transition-colors">
+          <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
+            <img src="images/pgs-210-004.png" alt="Game screenshot" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
           </div>
         </article>
 
-        <!-- Image Gallery Item 21 -->
-        <article class="rounded-lg overflow-hidden border-2 border-fall-300 hover:border-fall-700 hover:shadow-lg transition-all bg-white/50">
-          <div class="aspect-[4/3] bg-gradient-to-br from-paper-200 to-paper-300 overflow-hidden">
-            <img src="images/pgs-210-005.png" alt="Game screenshot" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        <article class="border border-stone-300 bg-white hover:border-stone-900 transition-colors">
+          <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
+            <img src="images/pgs-210-005.png" alt="Game screenshot" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
           </div>
         </article>
 
-        <!-- Image Gallery Item 22 -->
-        <article class="rounded-lg overflow-hidden border-2 border-fall-300 hover:border-fall-700 hover:shadow-lg transition-all bg-white/50">
-          <div class="aspect-[4/3] bg-gradient-to-br from-paper-200 to-paper-300 overflow-hidden">
-            <img src="images/pgs-210-006.png" alt="Game screenshot" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        <article class="border border-stone-300 bg-white hover:border-stone-900 transition-colors">
+          <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
+            <img src="images/pgs-210-006.png" alt="Game screenshot" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
           </div>
         </article>
 
-        <!-- Image Gallery Item 23 -->
-        <article class="rounded-lg overflow-hidden border-2 border-fall-300 hover:border-fall-700 hover:shadow-lg transition-all bg-white/50">
-          <div class="aspect-[4/3] bg-gradient-to-br from-paper-200 to-paper-300 overflow-hidden">
-            <img src="images/pgs-210-008.png" alt="Game screenshot" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        <article class="border border-stone-300 bg-white hover:border-stone-900 transition-colors">
+          <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
+            <img src="images/pgs-210-008.png" alt="Game screenshot" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
           </div>
         </article>
 
-        <!-- Image Gallery Item 24 -->
-        <article class="rounded-lg overflow-hidden border-2 border-fall-300 hover:border-fall-700 hover:shadow-lg transition-all bg-white/50">
-          <div class="aspect-[4/3] bg-gradient-to-br from-paper-200 to-paper-300 overflow-hidden">
-            <img src="images/pgs-210-009.png" alt="Game screenshot" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        <article class="border border-stone-300 bg-white hover:border-stone-900 transition-colors">
+          <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
+            <img src="images/pgs-210-009.png" alt="Game screenshot" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
           </div>
         </article>
 
-        <!-- Image Gallery Item 25 -->
-        <article class="rounded-lg overflow-hidden border-2 border-fall-300 hover:border-fall-700 hover:shadow-lg transition-all bg-white/50">
-          <div class="aspect-[4/3] bg-gradient-to-br from-paper-200 to-paper-300 overflow-hidden">
-            <img src="images/pgs-210-010.png" alt="Game screenshot" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        <article class="border border-stone-300 bg-white hover:border-stone-900 transition-colors">
+          <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
+            <img src="images/pgs-210-010.png" alt="Game screenshot" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
           </div>
         </article>
 
-        <!-- Image Gallery Item 26 -->
-        <article class="rounded-lg overflow-hidden border-2 border-fall-300 hover:border-fall-700 hover:shadow-lg transition-all bg-white/50">
-          <div class="aspect-[4/3] bg-gradient-to-br from-paper-200 to-paper-300 overflow-hidden">
-            <img src="images/pgs-220-003.png" alt="Game screenshot" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        <article class="border border-stone-300 bg-white hover:border-stone-900 transition-colors">
+          <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
+            <img src="images/pgs-220-003.png" alt="Game screenshot" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
           </div>
         </article>
 
-        <!-- Image Gallery Item 27 -->
-        <article class="rounded-lg overflow-hidden border-2 border-fall-300 hover:border-fall-700 hover:shadow-lg transition-all bg-white/50">
-          <div class="aspect-[4/3] bg-gradient-to-br from-paper-200 to-paper-300 overflow-hidden">
-            <img src="images/pgs-240-001.png" alt="Game screenshot" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        <article class="border border-stone-300 bg-white hover:border-stone-900 transition-colors">
+          <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
+            <img src="images/pgs-240-001.png" alt="Game screenshot" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
           </div>
         </article>
 
-        <!-- Image Gallery Item 28 -->
-        <article class="rounded-lg overflow-hidden border-2 border-fall-300 hover:border-fall-700 hover:shadow-lg transition-all bg-white/50">
-          <div class="aspect-[4/3] bg-gradient-to-br from-paper-200 to-paper-300 overflow-hidden">
-            <img src="images/pgs-240-002.png" alt="Game screenshot" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        <article class="border border-stone-300 bg-white hover:border-stone-900 transition-colors">
+          <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
+            <img src="images/pgs-240-002.png" alt="Game screenshot" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
           </div>
         </article>
 
-        <!-- Image Gallery Item 29 -->
-        <article class="rounded-lg overflow-hidden border-2 border-fall-300 hover:border-fall-700 hover:shadow-lg transition-all bg-white/50">
-          <div class="aspect-[4/3] bg-gradient-to-br from-paper-200 to-paper-300 overflow-hidden">
-            <img src="images/pgs-240-003.png" alt="Game screenshot" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        <article class="border border-stone-300 bg-white hover:border-stone-900 transition-colors">
+          <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
+            <img src="images/pgs-240-003.png" alt="Game screenshot" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
           </div>
         </article>
 
-        <!-- Image Gallery Item 30 -->
-        <article class="rounded-lg overflow-hidden border-2 border-fall-300 hover:border-fall-700 hover:shadow-lg transition-all bg-white/50">
-          <div class="aspect-[4/3] bg-gradient-to-br from-paper-200 to-paper-300 overflow-hidden">
-            <img src="images/pgs-240-004.png" alt="Game screenshot" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        <article class="border border-stone-300 bg-white hover:border-stone-900 transition-colors">
+          <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
+            <img src="images/pgs-240-004.png" alt="Game screenshot" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
           </div>
         </article>
 
-        <!-- Image Gallery Item 31 -->
-        <article class="rounded-lg overflow-hidden border-2 border-fall-300 hover:border-fall-700 hover:shadow-lg transition-all bg-white/50">
-          <div class="aspect-[4/3] bg-gradient-to-br from-paper-200 to-paper-300 overflow-hidden">
-            <img src="images/pgs-240-005.png" alt="Game screenshot" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        <article class="border border-stone-300 bg-white hover:border-stone-900 transition-colors">
+          <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
+            <img src="images/pgs-240-005.png" alt="Game screenshot" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
           </div>
         </article>
 
-        <!-- Image Gallery Item 32 -->
-        <article class="rounded-lg overflow-hidden border-2 border-fall-300 hover:border-fall-700 hover:shadow-lg transition-all bg-white/50">
-          <div class="aspect-[4/3] bg-gradient-to-br from-paper-200 to-paper-300 overflow-hidden">
-            <img src="images/pgs-240-006.png" alt="Game screenshot" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        <article class="border border-stone-300 bg-white hover:border-stone-900 transition-colors">
+          <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
+            <img src="images/pgs-240-006.png" alt="Game screenshot" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
           </div>
         </article>
 
-        <!-- Image Gallery Item 33 -->
-        <article class="rounded-lg overflow-hidden border-2 border-fall-300 hover:border-fall-700 hover:shadow-lg transition-all bg-white/50">
-          <div class="aspect-[4/3] bg-gradient-to-br from-paper-200 to-paper-300 overflow-hidden">
-            <img src="images/pgs-240-007.png" alt="Game screenshot" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        <article class="border border-stone-300 bg-white hover:border-stone-900 transition-colors">
+          <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
+            <img src="images/pgs-240-007.png" alt="Game screenshot" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
           </div>
         </article>
 
-        <!-- Image Gallery Item 34 -->
-        <article class="rounded-lg overflow-hidden border-2 border-fall-300 hover:border-fall-700 hover:shadow-lg transition-all bg-white/50">
-          <div class="aspect-[4/3] bg-gradient-to-br from-paper-200 to-paper-300 overflow-hidden">
-            <img src="images/pgs-250-001.png" alt="Game screenshot" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        <article class="border border-stone-300 bg-white hover:border-stone-900 transition-colors">
+          <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
+            <img src="images/pgs-250-001.png" alt="Game screenshot" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
           </div>
         </article>
 
@@ -464,54 +452,52 @@
     </div>
   </section>
 
-  <section id="work-games" class="border-t-2 border-fall-400/40 bg-gradient-to-b from-paper-100 to-paper-200">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 py-16">
-      <h2 class="text-3xl md:text-4xl font-bold text-fall-900 mb-12">Games I've Worked</h2>
+  <section id="work-games" class="border-b border-stone-300">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 py-14">
+      <p class="text-xs uppercase tracking-[0.3em] text-red-800 mb-2">Also Shipped</p>
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-stone-900 inline-block border-b-2 border-stone-900 pb-2 mb-8">Games I've Worked</h2>
 
-      <!-- Responsive image grid: 1 col on mobile, 2 cols on tablet, 3+ cols on desktop -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        <!-- Image Gallery Item 35 -->
-        <article class="rounded-lg overflow-hidden border-2 border-fall-300 hover:border-fall-700 hover:shadow-lg transition-all bg-white/50">
-          <div class="aspect-[4/3] bg-gradient-to-br from-paper-200 to-paper-300 overflow-hidden">
-            <img src="images/venturevalley.jpg" alt="Venture Valley" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+        <article class="border border-stone-300 bg-white hover:border-stone-900 transition-colors">
+          <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
+            <img src="images/venturevalley.jpg" alt="Venture Valley" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500">
           </div>
         </article>
       </div>
     </div>
   </section>
 
-
-  <!-- Contact Section: Call to action and social links -->
-  <section id="contact" class="border-t-2 border-fall-400/40 bg-gradient-to-b from-paper-200 to-fall-100">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 py-16">
-      <h2 class="text-3xl md:text-4xl font-bold text-fall-900">Get in Touch</h2>
-      <p class="mt-4 text-gray-700 text-lg">
-        I'm interested in opportunities as a Senior Game Producer, Senior Technical Product Manager, or Senior Engineering Manager. Let's talk!
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 py-14">
+      <p class="text-xs uppercase tracking-[0.3em] text-red-800 mb-2">Correspondence</p>
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-stone-900 inline-block border-b-2 border-stone-900 pb-2">Get in Touch</h2>
+      <p class="mt-6 font-serif text-lg text-stone-700 max-w-2xl">
+        Always happy to connect about engineering leadership, product delivery, or games. Let's talk!
       </p>
-      <p class="mt-2 text-gray-700">
-        Email: <a class="text-fall-700 font-semibold hover:text-fall-800 underline underline-offset-4 transition-colors" href="mailto:isaac.gibbs@gmail.com">isaac.gibbs@gmail.com</a>
+      <p class="mt-2 text-stone-700">
+        Email: <a class="text-red-800 underline decoration-red-800/40 hover:decoration-red-800 underline-offset-4 font-semibold transition-colors" href="mailto:isaac.gibbs@gmail.com">isaac.gibbs@gmail.com</a>
       </p>
       <!-- Social links -->
-      <div class="mt-8 flex flex-wrap gap-3 text-sm">
-        <a href="https://github.com/esker" class="rounded-lg border-2 border-fall-600 text-fall-800 px-5 py-3 font-semibold hover:bg-fall-200 hover:border-fall-800 transition-all">GitHub</a>
-        <a href="https://www.linkedin.com/in/isaac-gibbs-18396525/?trk=opento_sprofile_details" class="rounded-lg border-2 border-fall-600 text-fall-800 px-5 py-3 font-semibold hover:bg-fall-200 hover:border-fall-800 transition-all">LinkedIn</a>
+      <div class="mt-8 flex flex-wrap gap-3 text-xs uppercase tracking-widest">
+        <a href="https://github.com/esker" class="border-2 border-stone-900 text-stone-900 px-5 py-3 font-semibold hover:bg-stone-900 hover:text-white transition-colors">GitHub</a>
+        <a href="https://www.linkedin.com/in/isaac-gibbs-18396525/?trk=opento_sprofile_details" class="border-2 border-stone-900 text-stone-900 px-5 py-3 font-semibold hover:bg-stone-900 hover:text-white transition-colors">LinkedIn</a>
       </div>
     </div>
   </section>
 
-  <!-- Footer: Copyright information -->
-  <footer class="border-t-2 border-fall-400/40 bg-paper-100">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 py-10 text-sm text-gray-700">
-      © <span id="year"></span> Isaac Gibbs. All rights reserved.
+  <!-- Footer -->
+  <footer class="border-t-4 border-double border-stone-900 bg-stone-50">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 py-8 text-center">
+      <p class="font-display text-sm font-bold text-stone-900">Isaac Gibbs</p>
+      <p class="mt-1 text-xs text-stone-500">© <span id="year"></span> · All rights reserved.</p>
     </div>
   </footer>
 
-  <!-- JavaScript: Interactive elements and dynamic content -->
+  <!-- JavaScript -->
   <script>
-    // Update footer year dynamically
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Mobile menu toggle functionality
     const menuBtn = document.getElementById('menuBtn');
     const mobileNav = document.getElementById('mobileNav');
     if (menuBtn) {
